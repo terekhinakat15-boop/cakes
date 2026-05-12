@@ -1,0 +1,224 @@
+/* Общие стили */
+body {
+    margin: 0;
+    font-family: 'Arial', sans-serif;
+    color: #fff;
+    background-color: #1a1a2e; /* Темно-синий фон */
+    overflow-x: hidden;
+    /* Фиксированная шапка требует, чтобы контент начинался ниже нее */
+    padding-top: 100px; /* Изменено, чтобы контент начинался после шапки */
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* Шапка сайта */
+.site-header {
+    background-color: rgba(26, 26, 46, 0.8);
+    padding: 20px 0;
+    position: fixed;
+    width: 100%;
+    top: 0;
+    left: 0;
+    z-index: 1000;
+    backdrop-filter: blur(5px);
+}
+
+.site-header .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 24px;
+    font-weight: bold;
+    color: #ffdd57;
+}
+
+.header-right {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+}
+
+.location, .phone {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.icon-map::before, .icon-phone::before {
+    content: '';
+    font-size: 18px;
+    display: inline-block;
+    width: 20px;
+    height: 20px;
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+    vertical-align: middle;
+}
+
+.icon-map::before {
+    background-image: url('./изображения/map-icon.png'); /* Замените на реальный путь */
+}
+
+.icon-phone::before {
+    background-image: url('./изображения/phone-icon.png'); /* Замените на реальный путь */
+}
+
+.phone .work-hours {
+    font-size: 12px;
+    opacity: 0.8;
+}
+
+/* Главная секция (Hero Section) */
+.hero-section {
+    position: relative; /* Для позиционирования абсолютно позиционированного текста */
+    display: flex;
+    align-items: center;
+    justify-content: flex-start; /* Текст будет слева */
+    min-height: calc(100vh - 100px); /* Высота минус высота шапки */
+    color: #fff;
+    text-align: left;
+
+    /* ОДНО фоновое изображение */
+    background-image: url('./изображения/hero-background.jpg'); /* !!! Ваш основной фон !!! */
+    background-size: cover; /* Масштабирует фон, чтобы он покрывал всю область */
+    background-position: center; /* Центрирует фон */
+    background-attachment: fixed; /* Файл будет "закреплен" при прокрутке */
+    z-index: 0;
+    box-sizing: border-box; /* Учитывает padding и border в общей ширине/высоте */
+}
+
+.hero-content {
+    /* Удалено flex-дизайном, так как больше нет `.image-block` */
+    position: relative; /* Для позиционирования подложки */
+    z-index: 10; /* Чтобы контент был поверх фона */
+    display: flex;
+    flex-direction: column; /* Столбец для текста */
+    justify-content: center; /* Центрируем текст по вертикали */
+    height: 100%; /* Занимает всю высоту hero-section */
+}
+
+.text-block {
+    flex: 1; /* Занимает доступное пространство */
+    max-width: 600px; /* Ограничиваем ширину текста */
+    padding-right: 50px; /* Отступ справа от текста, если нужно */
+    margin-top: 50px; /* Добавляем небольшой отступ сверху, если контент под шапкой */
+}
+
+.badge {
+    background-color: #fec93b;
+    color: #1a1a2e;
+    padding: 5px 15px;
+    display: inline-block;
+    margin-bottom: 20px;
+    font-weight: bold;
+    font-size: 14px;
+    border-radius: 3px;
+}
+
+.hero-section h1 {
+    font-size: 48px;
+    margin: 0 0 20px 0;
+    line-height: 1.2;
+    font-weight: bold;
+}
+
+.hero-section p {
+    font-size: 18px;
+    line-height: 1.6;
+    margin-bottom: 30px;
+    opacity: 0.9;
+}
+
+.btn-catalog {
+    display: inline-block;
+    background-color: #ffdd57;
+    color: #1a1a2e;
+    padding: 15px 30px;
+    text-decoration: none;
+    font-size: 18px;
+    font-weight: bold;
+    border-radius: 5px;
+    transition: background-color 0.3s ease;
+}
+
+.btn-catalog:hover {
+    background-color: #fecd3a;
+}
+
+.catalog-info {
+    font-size: 14px;
+    margin-top: 15px;
+    opacity: 0.8;
+}
+
+/* Медиа-запросы для адаптивности */
+@media (max-width: 768px) {
+    body {
+        padding-top: 0; /* На мобильных шапка может быть другой, или здесь мы не фиксируем */
+    }
+    .site-header {
+        position: relative; /* Шапка не фиксирована на малых экранах */
+        padding: 15px 0;
+    }
+    .site-header .container {
+        flex-direction: column;
+        gap: 15px;
+    }
+    .header-right {
+        flex-direction: column;
+        gap: 10px;
+        width: 100%;
+        text-align: center;
+    }
+    .location, .phone {
+        justify-content: center;
+    }
+
+    .hero-section {
+        min-height: 60vh; /* Меньшая высота на мобильных */
+        justify-content: center; /* Центрируем контент */
+        text-align: center;
+        background-attachment: scroll; /* Отключаем fixed на мобильных */
+    }
+
+    .hero-content {
+        justify-content: center; /* Центрируем контент */
+    }
+
+    .text-block {
+        max-width: 100%;
+        padding-right: 0;
+        margin-top: 0; /* Отступ убираем */
+    }
+
+    .hero-section h1 {
+        font-size: 36px;
+    }
+
+    .hero-section p {
+        font-size: 16px;
+    }
+}
+
+@media (max-width: 480px) {
+    .logo {
+        font-size: 20px;
+    }
+
+    .hero-section h1 {
+        font-size: 30px;
+    }
+
+    .btn-catalog {
+        padding: 12px 25px;
+        font-size: 16px;
+    }
+}
